@@ -1,0 +1,35 @@
+#include <iostream>
+using namespace std;
+
+class Distance {
+    int meter;
+
+public:
+    void input() {
+        cout << "Enter distance in meters: ";
+        cin >> meter;
+    }
+
+    Distance operator+(Distance d) {
+        Distance temp;
+        temp.meter = meter + d.meter;
+        return temp;
+    }
+
+    void display() {
+        cout << "Total Distance: " << meter << " meters";
+    }
+};
+
+int main() {
+    Distance d1, d2, d3;
+
+    d1.input();
+    d2.input();
+
+    d3 = d1 + d2;
+
+    d3.display();
+
+    return 0;
+}
